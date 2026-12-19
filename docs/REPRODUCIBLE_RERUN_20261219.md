@@ -39,7 +39,12 @@ AITESTER_QUIXBUGS_DATA=$HOME/.cache/aitester/quixbugs \
 python3 scripts/tools/quixbugs_oracle_controls_20261218.py
 ```
 
-Result: `{"tasks": 41, "negative_red": 37, "negative_not_red": 4,
+This run reads `AITESTER_RESULTS_ROOT` and, because the deposit strips
+`task_metadata`, falls back to the public QuixBugs package for both
+`test_cases` and `fixed` (`python_testcases/test_<prog>.py`, then
+`<prog>_test.py`, then `<prog>.py` for the helper module with no tests, and
+`correct_python_programs/<prog>.py`). Result:
+`{"tasks": 41, "negative_red": 37, "negative_not_red": 4,
 "positive_gold": 40, "positive_not_gold": 1, "both_as_expected": 37}`.
 Three non-terminating defects hit the 60 s test timeout (runner_unavailable);
 node declares no test (`exec_error`, rc=5) on the negative side and is the
@@ -57,9 +62,13 @@ single positive miss. Wall time ~5 min (3 timeouts x 60 s).
 `plot_r21_figures.py` (includes `verify_rq4_against_pack()`, which refuses to
 draw on a transcription mismatch) and `plot_false_fix_concept.py`.
 
+The results tree is not versioned. Stage the aggregate from the Zenodo
+archive first: copy `aggregates/RESULTS_DATA_PACK_20261111.json` from the
+unpacked R23 deposit to
+`experiments/results/RESULTS_DATA_PACK_20261111.json` in the repository root.
 With `PYTHONHASHSEED=0 SOURCE_DATE_EPOCH=1797638400` and
-`AITESTER_FIGURE_OUT=<dir>`, running the scripts against
-`experiments/results/RESULTS_DATA_PACK_20261111.json` produced:
+`AITESTER_FIGURE_OUT=<dir>`, running the scripts against that staged pack
+produced:
 
 - `quixbugs_calibers.pdf` sha256
   `4902cda7c1c39e93b028b32c0624065491b6dae15712d5433474b5d32cc14697` (40,685 B)
@@ -82,3 +91,14 @@ readings. Totals: tokens 36,181,318; harness-invalid 2,866,733; zeroed
 33,314,585; cache-avoided 1,585,524. The ratios reproduce 3.95--10.77 (as
 logged), 4.65--10.77 (zeroed) and 4.05--11.05 (cache included), and the four
 SWE-bench zeroed totals: 56,906/220, 304,296/217, 63,136/220 and 368,266/220.
+
+## 5. Deposit metadata caveats
+
+Zenodo R23 is immutable here. Its landing page/README still use the earlier
+five-benchmark project title instead of the submitted title, its description
+mentions "R22 replacement rows" although the version is R23, and
+`INVENTORY.md` refers to "Table 5" where the submitted paper's adjudication
+table is Table 10. The manuscript discloses these mismatches; a future R24
+deposit should correct them and may include the three repository-only
+manifests. These are metadata issues, not row-level defects: `SHA256SUMS`
+verifies and `verify.sh` reproduces the aggregate byte-for-byte.

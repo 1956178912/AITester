@@ -32,7 +32,7 @@ sys.path.insert(0, str(ROOT))
 
 from src.tools.detection_gates import run_official_tests  # noqa: E402
 
-SOURCE = ROOT / (
+SOURCE = Path(os.environ.get("AITESTER_RESULTS_ROOT", str(ROOT))) / (
     "experiments/results/test_run_20261122T162000Z/llm_sweep/"
     "deepseek-flash__single_agent__quixbugs/INCREMENTAL_RESULTS.jsonl"
 )
@@ -45,6 +45,25 @@ def _quixbugs_root() -> Path:
     if env:
         return Path(env)
     return Path.home() / ".cache" / "aitester" / "quixbugs"
+
+
+def _public_test_cases(root: Path, prog: str) -> str:
+    """R23 deposit strips task_metadata; load official tests from the public package."""
+    for base in (root / "python_testcases", root / "repo" / "python_testcases"):
+        for name in (f"test_{prog}.py", f"{prog}_test.py", f"{prog}.py"):
+            path = base / name
+            if path.is_file():
+                return path.read_text(encoding="utf-8")
+    return ""
+
+
+def _public_fixed_code(root: Path, prog: str) -> str:
+    """R23 deposit strips task_metadata; load gold code from the public package."""
+    for base in (root / "correct_python_programs", root / "repo" / "correct_python_programs"):
+        path = base / f"{prog}.py"
+        if path.is_file():
+            return path.read_text(encoding="utf-8")
+    return ""
 
 
 def main() -> int:
@@ -61,8 +80,8 @@ def main() -> int:
         res = (row.get("results") or {}).get("single_agent") or {}
         md = res.get("task_metadata") or {}
         prog = md.get("program") or task_id.split("__")[-1]
-        test_code = md.get("test_cases") or ""
-        fixed_code = md.get("fixed") or ""
+        test_code = md.get("test_cases") or _public_test_cases(root, prog)
+        fixed_code = md.get("fixed") or _public_fixed_code(root, prog)
         buggy_path = root / "python_programs" / f"{prog}.py"
         buggy_code = buggy_path.read_text(encoding="utf-8") if buggy_path.is_file() else ""
         neg = run_official_tests(test_code, buggy_code, prog, md)
@@ -101,7 +120,7 @@ def main() -> int:
             "(negative control, expect red) and gold-fixed source (positive control, "
             "expect gold); zero model calls"
         ),
-        "source": str(SOURCE.relative_to(ROOT)) if SOURCE.is_relative_to(ROOT) else str(SOURCE),
+        "source": "experiments/results/" + str(SOURCE).split("experiments/results/")[-1],
         "quixbugs_root": str(root),
         "summary": summary,
         "rows": rows,
