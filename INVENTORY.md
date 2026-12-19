@@ -18,9 +18,9 @@ prints the outcome of every command instead of only the passing ones.
 | Criterion | Status | Evidence in the package |
 | --- | --- | --- |
 | Downloadable | yes | One archive. Every verdict is stored as JSON or Markdown and is readable without executing anything: per-task rows under `experiments/results/`, the measurement-integrity notes `docs/MEASUREMENT_INTEGRITY.md`. |
-| Archived | yes | The DOI-locked 2026-11-11 derived-verdict-row snapshot is published as `10.5281/zenodo.24136905` (`https://doi.org/10.5281/zenodo.24136905`), access open, CC0-1.0, with a one-command `verify.sh` and SHA-256 manifests. It carries no raw execution traces or model transcripts. This snapshot backs the current manuscript; the remaining rows in this file describe the earlier zero-LLM recompute chain, which is a different corpus. |
+| Archived | yes | The DOI-locked R23 (2026-11-22) derived-verdict-row snapshot is published as `10.5281/zenodo.24439920` (`https://doi.org/10.5281/zenodo.24439920`), access open, CC0-1.0, with a one-command `verify.sh` and SHA-256 manifests. It carries no raw execution traces or model transcripts. This snapshot backs the current manuscript; the remaining rows in this file describe the earlier zero-LLM recompute chain, which is a different corpus. |
 | Documented | yes | This file, `REPLICATION.md` (three reproduction paths, prerequisites, calibers), Appendix A of the manuscript (artifact-to-claim map with markers for what is distributed as data versus as a command), and the gate inventory in the repository itself (`scripts/gates/` with the `Makefile` targets that invoke them). |
-| Complete | partially | The pre-registered batch **landed**: `test_run_20261106T101605Z` (53 stages, 2026-11-06→11-10) plus independent supplementary reruns (2026-11-11: 9 swebench cells + 2 testgeneval cells), all under the batch fingerprint `9c9a85ffd4bd14cf`. The four zero-LLM recompute branches still target the pre-reset synthetic layout and stay `[SKIP]` until rewired (disclosed below); the batch-level aggregates are registered in `experiments/results/BILL_RECON_AGG_20261111.json` and `B2_REPORT.json`. **Scope of "partially"**: the rating covers the whole package, including the retired-generation recompute chain. For the current manuscript's headline numbers specifically, completeness was measured on 2026-11-12: `sh verify.sh` scanned 61 registered files from the three whitelisted roots and reproduced the 50-cell aggregate byte-for-byte (`cmp` exit 0). |
+| Complete | partially | The pre-registered batch **landed**: `test_run_20261106T101605Z` (53 stages, 2026-11-06→11-10) plus independent supplementary reruns (2026-11-11: 9 swebench cells + 2 testgeneval cells), all under the batch fingerprint `9c9a85ffd4bd14cf`. The four zero-LLM recompute branches still target the pre-reset synthetic layout and stay `[SKIP]` until rewired (disclosed below); the batch-level aggregates are registered in `experiments/results/BILL_RECON_AGG_20261111.json` and `B2_REPORT.json`. **Scope of "partially"**: the rating covers the whole package, including the retired-generation recompute chain. For the current manuscript's headline numbers specifically, completeness was measured on 2026-12-19 on R23: `sh verify.sh` scanned 63 official files from the four whitelisted roots and reproduced the 50-cell aggregate byte-for-byte (`cmp` exit 0). |
 | Exercisable | yes for the tracked subset | `make install` then `make reproduce-zero-llm`. Only public modules and the shipped configuration are used. A fresh clone exercises the corpus that is tracked in git; the heavier per-task records travel with the archive rather than with the clone. |
 | Licensed | code yes, data stated here | Code: MIT, `LICENSE`. Our own artifacts: dedicated to CC0-1.0, which is recorded in this file rather than in a second license text, and belongs in the deposit. Third-party benchmarks (QuixBugs, ULT, SWE-bench) stay under their upstream licenses, and only derived outputs are redistributed. |
 
@@ -28,12 +28,14 @@ prints the outcome of every command instead of only the passing ones.
 
 `experiments/manifests/` holds small derived manifests that are not on the
 deposit's field whitelist and are therefore tracked in the repository rather
-than in the archive. The current one is
-`spec_replace_applied_20261111.csv`: the `+df_spec` arm's fallback flag for
-every task row, 1,276 rows after lineage deduplication (894
-`attempted_fallback`, 382 harness-invalid rows with no generation). It backs
-the manuscript's Limitations and Appendix C statements and carries no model
-output or execution trace.
+than in the archive. There are three: `spec_replace_applied_20261111.csv`
+(the `+df_spec` arm's fallback flag for every task row, 1,276 rows after
+lineage deduplication: 894 `attempted_fallback` and 382 harness-invalid rows
+with no generation), `quixbugs_adjudication_rows_20261218.json` (the 85
+QuixBugs declared passes with per-row verdicts: 78 accepted / 3 rejected / 4
+no repair) and `quixbugs_oracle_controls_20261218.json` (41 oracle-control
+rows: 40 gold / 37 red / 4 unavailable). They carry no model output or
+execution trace.
 
 ## Corpus state: measured, not inherited
 
@@ -194,9 +196,9 @@ The instruction artifacts measured in the study are extracted verbatim from
 source and pinned by SHA-256, so the exact prompt text is checkable from the
 archive.
 
-## Archival deposit (closed 2026-11-11)
+## Archival deposit (R1 2026-11-11; current R23 2026-11-22)
 
-1. The DOI is published (`10.5281/zenodo.24136905`) and the deposit is attached.
+1. The DOI is published (`10.5281/zenodo.24439920`) and the deposit is attached.
    The placeholders in the title page, the two data-availability statements of
    the manuscript, the cover letter and Appendix~A are replaced by the resolved
    DOI rather than a "will cite" promise.
