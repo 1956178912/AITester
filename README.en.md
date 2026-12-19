@@ -99,7 +99,7 @@ the 41 gold-bearing tasks: 40 gold / 37 red / 4 unavailable, written by
 `scripts/tools/quixbugs_oracle_controls_20261218.py`). The manuscript's Limitations,
 the RQ2 table and Appendix C cite these paths and their SHA-256 prefixes as
 re-derivable entry points.
-The plotting scripts are published under `scripts/tools/paper_figures/` (`plot_r21_figures.py` with its `verify_rq4_against_pack()` check; `plot_false_fix_concept.py`). Commands and SHA-256 values for re-running both QuixBugs manifests and the figures on an unpacked R23 deposit plus the public QuixBugs package are in `docs/REPRODUCIBLE_RERUN_20261219.md`.
+The plotting scripts are published under `scripts/tools/paper_figures/` (`plot_r21_figures.py` with its `verify_rq4_against_pack()` check; `plot_false_fix_concept.py`). Commands and SHA-256 values for re-running both QuixBugs manifests and the figures on an unpacked R23 deposit plus the public QuixBugs package are in `docs/REPRODUCIBLE_RERUN_20261219.md` and `docs/COST_ADJUSTMENTS_20261219.json`.
 
 
 ## Test Status

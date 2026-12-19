@@ -104,7 +104,7 @@ make repro                # 重新跑批（旧代 synthetic 协议；消耗 LLM 
 `quixbugs_adjudication_rows_20261218.json`：QuixBugs 85 条 declared pass 的逐行裁决（78 accepted / 3 rejected / 4 no repair），由 `scripts/tools/quixbugs_row_adjudication_20261218.py` 生成；
 `quixbugs_oracle_controls_20261218.json`：41 个 gold-bearing 任务的阳性/阴性 oracle 对照（40 gold / 37 red / 4 unavailable），由 `scripts/tools/quixbugs_oracle_controls_20261218.py` 生成。
 论文 Limitations、RQ2 表与附录 C 引用这些路径及 SHA-256 前缀作为可复核入口。
-绘图脚本已随仓库发布：`scripts/tools/paper_figures/`（`plot_r21_figures.py` 含 `verify_rq4_against_pack()` 对账；`plot_false_fix_concept.py`）。在解包 R23 与公开 QuixBugs 包上重跑两清单及图件的命令与 SHA-256 见 `docs/REPRODUCIBLE_RERUN_20261219.md`。
+绘图脚本已随仓库发布：`scripts/tools/paper_figures/`（`plot_r21_figures.py` 含 `verify_rq4_against_pack()` 对账；`plot_false_fix_concept.py`）。在解包 R23 与公开 QuixBugs 包上重跑两清单及图件的命令与 SHA-256 见 `docs/REPRODUCIBLE_RERUN_20261219.md` 与 `docs/COST_ADJUSTMENTS_20261219.json`。
 
 
 ## 测试状态

@@ -69,3 +69,16 @@ With `PYTHONHASHSEED=0 SOURCE_DATE_EPOCH=1797638400` and
   `87d0725cc973310b9c4424a2fcd9c1b0e9e30f2a28d1b6771252d55fc0ed8f48` (44,347 B)
 
 These match the figure PDFs embedded in the submitted manuscript.
+
+## 4. Cost adjustments (Table 11 / RQ4)
+
+`docs/COST_ADJUSTMENTS_20261219.json` records, for all 50 cells from a lineage
+merge of the R23 verdict rows: `tasks_total`, `calls_total`, `tokens_total`,
+`harness_invalid_tokens` (residual snapshots on gate-excluded rows),
+`zeroed_tokens = tokens_total - harness_invalid_tokens`,
+`cache_avoided_tokens`, and `cache_included_tokens = tokens_total +
+cache_avoided_tokens`, plus the ten pipeline/plain ratios under all three
+readings. Totals: tokens 36,181,318; harness-invalid 2,866,733; zeroed
+33,314,585; cache-avoided 1,585,524. The ratios reproduce 3.95--10.77 (as
+logged), 4.65--10.77 (zeroed) and 4.05--11.05 (cache included), and the four
+SWE-bench zeroed totals: 56,906/220, 304,296/217, 63,136/220 and 368,266/220.
