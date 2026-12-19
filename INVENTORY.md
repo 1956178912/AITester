@@ -35,7 +35,9 @@ with no generation), `quixbugs_adjudication_rows_20261218.json` (the 85
 QuixBugs declared passes with per-row verdicts: 78 accepted / 3 rejected / 4
 no repair) and `quixbugs_oracle_controls_20261218.json` (41 oracle-control
 rows: 40 gold / 37 red / 4 unavailable). They carry no model output or
-execution trace.
+execution trace. The plotting scripts and a clean-deposit rerun log
+(including SHA-256 values) are in `scripts/tools/paper_figures/` and
+`docs/REPRODUCIBLE_RERUN_20261219.md`.
 
 ## Corpus state: measured, not inherited
 

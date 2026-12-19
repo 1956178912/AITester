@@ -101,12 +101,14 @@ def main() -> int:
             "(negative control, expect red) and gold-fixed source (positive control, "
             "expect gold); zero model calls"
         ),
-        "source": str(SOURCE.relative_to(ROOT)),
+        "source": str(SOURCE.relative_to(ROOT)) if SOURCE.is_relative_to(ROOT) else str(SOURCE),
         "quixbugs_root": str(root),
         "summary": summary,
         "rows": rows,
     }
-    OUT_PATH.write_text(json.dumps(payload, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    out_path = Path(os.environ.get("AITESTER_MANIFEST_OUT", str(OUT_PATH)))
+    out_path.parent.mkdir(parents=True, exist_ok=True)
+    out_path.write_text(json.dumps(payload, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     print(json.dumps(summary, ensure_ascii=False))
     return 0
 

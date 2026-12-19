@@ -21,6 +21,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import os
 import sys
 from pathlib import Path
 from typing import Any
@@ -74,6 +75,18 @@ def _module_name(task_id: str) -> str:
     return task_id.split("__")[-1].replace("-", "_")[:50]
 
 
+def _public_test_cases(task_id: str) -> str:
+    """从公开 QuixBugs 包的 testcases 目录读取官方测试（R23 deposit 不含 task_metadata）。"""
+    prog = task_id.split("__")[-1]
+    root = Path(os.environ.get("AITESTER_QUIXBUGS_DATA", str(Path.home() / ".cache" / "aitester" / "quixbugs")))
+    for base in (root / "python_testcases", root / "repo" / "python_testcases"):
+        for name in (f"test_{prog}.py", f"{prog}_test.py"):
+            path = base / name
+            if path.is_file():
+                return path.read_text(encoding="utf-8")
+    return ""
+
+
 def adjudicate_row(task_id: str, res: dict[str, Any]) -> dict[str, Any]:
     """对一行 declared pass 生成逐行裁决记录。
 
@@ -117,8 +130,9 @@ def adjudicate_row(task_id: str, res: dict[str, Any]) -> dict[str, Any]:
             "reason": "repair_ran_no_patch_archived",
         }
     patched_code = _target_code_after_patch("", patch)
+    test_cases = str(md.get("test_cases") or "") or _public_test_cases(task_id)
     out = run_official_tests(
-        str(md.get("test_cases") or ""),
+        test_cases,
         patched_code,
         _module_name(task_id),
         md,
@@ -146,8 +160,9 @@ def main() -> int:
     """生成逐行裁决工件并打印与稿件 Table 10 的对账汇总。"""
     rows: list[dict[str, Any]] = []
     per_cell: dict[str, dict[str, int]] = {}
+    rows_root = Path(os.environ.get("AITESTER_RESULTS_ROOT", str(ROOT)))
     for model, arm, rel in SOURCES:
-        path = ROOT / rel
+        path = rows_root / rel
         if not path.is_file():
             raise SystemExit(f"missing source file: {rel}")
         cell_key = f"{model}|{arm}"
@@ -179,9 +194,14 @@ def main() -> int:
         "per_cell": per_cell,
         "rows": rows,
     }
-    OUT_PATH.parent.mkdir(parents=True, exist_ok=True)
-    OUT_PATH.write_text(json.dumps(payload, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
-    print(f"[rows] {len(rows)} declared passes -> {OUT_PATH.relative_to(ROOT)}")
+    out_path = Path(os.environ.get("AITESTER_MANIFEST_OUT", str(OUT_PATH)))
+    out_path.parent.mkdir(parents=True, exist_ok=True)
+    out_path.write_text(json.dumps(payload, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    try:
+        shown = out_path.relative_to(ROOT)
+    except ValueError:
+        shown = out_path
+    print(f"[rows] {len(rows)} declared passes -> {shown}")
     print(f"[totals] {totals}")
     for k, v in per_cell.items():
         print(f"  {k}: {v}")
