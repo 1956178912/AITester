@@ -30,7 +30,7 @@ r"""Figure 1：declared pass 与 adjudicated repair 是两次测量。
 - 本脚本自包含，只依赖 matplotlib，便于随仓库复现。
 
 用法：
-    .venv/bin/python3 paper/figures/plot_false_fix_concept.py
+    .venv/bin/python3 scripts/tools/paper_figures/plot_false_fix_concept.py
 """
 
 from __future__ import annotations

@@ -71,13 +71,17 @@ With `PYTHONHASHSEED=0 SOURCE_DATE_EPOCH=1797638400` and
 produced:
 
 - `quixbugs_calibers.pdf` sha256
-  `4902cda7c1c39e93b028b32c0624065491b6dae15712d5433474b5d32cc14697` (40,685 B)
+  `226402a6db3531701ef9bd0348a50291d3a459bb28a0ca5dcc1db2ecc679c3a6` (41,601 B)
 - `cost_output.pdf` sha256
-  `3d4bcfe610691ddb6ee376cf32aa336edb4bd0b21b06a5765bbcfc348d5de27b` (45,196 B)
+  `f094a5498e2265fa930f5c19789da7ab92751ee0dc992be8a074f8d7d4df266a` (45,200 B)
 - `false_fix_concept.pdf` sha256
   `87d0725cc973310b9c4424a2fcd9c1b0e9e30f2a28d1b6771252d55fc0ed8f48` (44,347 B)
 
-These match the figure PDFs embedded in the submitted manuscript.
+These match the figure PDFs embedded in the submitted manuscript. (The two
+data figures were re-issued in round 78 with `pad=0.06` so that the title and
+legend are no longer clipped, the panel (b) legend label `official-test-accepted`
+matching the caption, and an in-panel note stating the three-part bar-label
+order; `false_fix_concept.pdf` is unchanged.)
 
 ## 4. Cost adjustments (Table 12 / RQ4)
 

@@ -681,7 +681,7 @@ def verify_rq4_against_pack(pack_path: str | Path | None = None) -> list[str]:
     from pathlib import Path as _Path
 
     if pack_path is None:
-        # 脚本位于 paper/figures/，数据包在仓库根的 experiments/results/。
+        # 脚本位于 scripts/tools/paper_figures/，数据包在仓库根的 experiments/results/。
         pack_path = _Path(__file__).resolve().parents[3] / "experiments" / "results" / "RESULTS_DATA_PACK_20261111.json"
     pack = json.loads(_Path(pack_path).read_text(encoding="utf-8"))
 

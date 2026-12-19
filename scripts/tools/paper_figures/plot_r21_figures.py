@@ -13,9 +13,9 @@ r"""R21 新增两张数据图：`quixbugs_calibers`（Fig. 3）与 `cost_output`
 ## 运行
 
 ```bash
-python figures/plot_r21_figures.py            # 两张都出（在 paper/ 下运行）
-python figures/plot_r21_figures.py --only cost_output
-python figures/plot_r21_figures.py --verify   # 只做转录对账
+python scripts/tools/paper_figures/plot_r21_figures.py            # 两张都出（在 paper/ 下运行）
+python scripts/tools/paper_figures/plot_r21_figures.py --only cost_output
+python scripts/tools/paper_figures/plot_r21_figures.py --verify   # 只做转录对账
 ```
 
 产物：`tex/quixbugs_calibers.pdf`、`tex/cost_output.pdf`（矢量，入库）与
@@ -69,7 +69,7 @@ from figure_style import (  # noqa: E402
 )
 
 # 稿件 LaTeX 源包不使用子文件夹（Springer 指南），图与 manuscript.tex 同层。
-# 脚本位于 paper/figures/，产物落 paper/tex/。
+# 脚本位于 scripts/tools/paper_figures/，产物落 paper/tex/。
 OUT_DIR = Path(os.environ.get("AITESTER_FIGURE_OUT", str(Path(__file__).resolve().parents[3] / "figures_out")))
 
 # ── 跨两张图统一的臂标签与语义色（与稿件表格的臂名逐字一致）──────────────
@@ -84,7 +84,7 @@ MODEL_LABEL = {"deepseek": "DS", "mimo": "MI"}
 
 # 面板 (b) 三省分量：**纹理**是黑白打印时的判据，颜色只做辅助。
 SPLIT_SEGMENTS = [
-    ("test-accepted", PALETTE["blue_main"], "", INK),
+    ("official-test-accepted", PALETTE["blue_main"], "", INK),
     ("rejected", PALETTE["neutral"], "xxxx", INK),
     ("no repair", "white", "////", BAR_EDGE),
 ]
@@ -185,16 +185,17 @@ def build_quixbugs_calibers():
     ax_a.bar(xs, rates, width=span * 0.92, color=PALETTE["blue_main"], edgecolor=BAR_EDGE, linewidth=0.7, zorder=3)
     for x, v, frac in zip(xs, rates, fracs, strict=True):
         ax_a.annotate(
-            frac,
+            f"{v:.0f}%\n{frac}",
             xy=(x, v),
             xytext=(0, 1.6),
             textcoords="offset points",
             ha="center",
             va="bottom",
-            fontsize=VALUE_PT - 0.2,
+            fontsize=VALUE_PT - 0.5,
             color=INK,
+            linespacing=0.95,
         )
-    tidy_axes(ax_a, ylabel="fail-to-pass detection\n(% of measurable tasks)", ylim=(0.0, 92.0))
+    tidy_axes(ax_a, ylabel="fail-to-pass detection\n(% of measurable tasks)", ylim=(0.0, 100.0))
     ax_a.yaxis.set_major_locator(FixedLocator([0, 20, 40, 60, 80]))
     _arm_axis(ax_a, n_groups, n_bars)
     ax_a.annotate(
@@ -246,6 +247,17 @@ def build_quixbugs_calibers():
         )
     tidy_axes(ax_b, ylabel="declared passes\n(tasks, denominator 50)", ylim=(0.0, 30.0))
     ax_b.yaxis.set_major_locator(FixedLocator([0, 10, 20, 30]))
+    # 柱顶三位数的顺序说明置于面板左上空白区（此处各臂 ≤ 1 或 0），
+    # 不与柱顶标签或图例相撞；图注之外读者也能读懂 22·2·0 这类标签。
+    ax_b.annotate(
+        "bar labels: official-test-accepted \u00b7 rejected \u00b7 no repair",
+        xy=(0.012, 0.972),
+        xycoords="axes fraction",
+        ha="left",
+        va="top",
+        fontsize=TICK_PT - 1.0,
+        color=INK,
+    )
     _arm_axis(ax_b, n_groups, n_bars)
     ax_b.annotate(
         "(b)",
@@ -452,9 +464,9 @@ def build_cost_output():
         bbox_to_anchor=(0.5, 0.905),
         ncols=5,
         frameon=False,
-        fontsize=TICK_PT - 0.8,
-        handletextpad=0.35,
-        columnspacing=0.8,
+        fontsize=TICK_PT - 1.2,
+        handletextpad=0.3,
+        columnspacing=0.55,
         borderpad=0.1,
         labelspacing=0.3,
     )
@@ -493,7 +505,7 @@ def main() -> int:
     names = args.only or list(BUILDERS)
     for name in names:
         fig = BUILDERS[name]()
-        saved = finalize_figure(fig, OUT_DIR / name, formats=["pdf", "png"], dpi=600)
+        saved = finalize_figure(fig, OUT_DIR / name, formats=["pdf", "png"], dpi=600, pad=0.06)
         print(f"[r21] {name}: " + ", ".join(f"{p.name} ({p.stat().st_size:,} B)" for p in saved))
     return 0
 
