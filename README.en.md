@@ -88,12 +88,17 @@ The current manuscript's tables take a different zero-LLM path: `python scripts/
 Prerequisites, image mounts, and the evidence index are in [REPLICATION.en.md](REPLICATION.en.md).
 
 `experiments/manifests/` holds small derived manifests that are not on the Zenodo
-deposit's field whitelist and are therefore tracked in the repository. The current
-one is `spec_replace_applied_20261111.csv`: the fallback flag of the `+df_spec` arm
-for every task row, 1,276 rows after lineage deduplication (894 `attempted_fallback`
-and 382 harness-invalid rows with no generation). The manuscript's Limitations and
-Appendix C cite this path and its SHA-256 prefix as the re-derivable entry point for
-the fallback.
+deposit's field whitelist and are therefore tracked in the repository. There are
+three: `spec_replace_applied_20261111.csv` (the fallback flag of the `+df_spec` arm
+for every task row, 1,276 rows after lineage deduplication: 894 `attempted_fallback`
+and 382 harness-invalid rows with no generation); `quixbugs_adjudication_rows_20261218.json`
+(the 85 QuixBugs declared passes with per-row verdicts: 78 accepted / 3 rejected /
+4 no repair, written by `scripts/tools/quixbugs_row_adjudication_20261218.py`);
+and `quixbugs_oracle_controls_20261218.json` (positive/negative oracle controls over
+the 41 gold-bearing tasks: 40 gold / 37 red / 4 unavailable, written by
+`scripts/tools/quixbugs_oracle_controls_20261218.py`). The manuscript's Limitations,
+the RQ2 table and Appendix C cite these paths and their SHA-256 prefixes as
+re-derivable entry points.
 
 ## Test Status
 

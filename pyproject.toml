@@ -137,6 +137,14 @@ extend-exclude = [
   # 2026-11-01：shell 脚本非 Python 面（ruff format 曾把 .sh 当 Python
   # 重排破坏语法——queue_watchdog/gen_batch_driver 实证），显式排除
   "*.sh",
+  # 2026-12-19：工作树审查草稿与一次性审计脚本/报告（未入库；CI clean checkout
+  # 不存在），与 tmp_apr_baseline 同口径排除，避免本地 pre-commit 误拦发布提交。
+  "peer_review_audit_2026-12-03",
+  "REVIEWER_ASSESSMENT_*.md",
+  "REVIEWER_AUDIT_*.md",
+  "CODE_REVIEW_*.md",
+  "INDEPENDENT_PEER_REVIEW_*.md",
+  "引用核验记录.md",
 ]
 
 [tool.ruff.lint]
