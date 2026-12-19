@@ -111,6 +111,10 @@ _EXEMPT_NO_EN = frozenset(
         #   预注册（冻结版；内部过程与口径记录，判据/协议/成本上限均在案；
         #   属"过程记录"非对外参考文档——与上方 EMSE 批次同口径）
         "docs/preregistration_c8_bugsinpy_draft_20261029.md",
+        #   REPRODUCIBLE_RERUN_20261219.md = 零模型复跑日志（由 R23 解包树逐条
+        #   重跑三份清单的哈希核对记录；正文即英文单语，不存在中文原稿；
+        #   属"过程记录"非对外参考文档——与上方同口径，不要求再配 .en 副本）
+        "docs/REPRODUCIBLE_RERUN_20261219.md",
     }
 )
 
