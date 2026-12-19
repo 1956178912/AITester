@@ -28,7 +28,7 @@ per-cell splits 24/22/2/0, 15/14/1/0, 26/25/0/1, 18/17/0/1, 1/0/0/1, 1/0/0/1).
   `1a8d214ee1d4b093e5a9af592d8f2b6f3256241fc0516b098a9ff655d840b821`
 - byte-identical: yes
 
-## 2. QuixBugs oracle controls (Section 3.5)
+## 2. QuixBugs oracle controls (Section 3.6)
 
 Run on the same extracted R23 tree (replacement single-agent QuixBugs rows):
 
@@ -79,7 +79,7 @@ produced:
 
 These match the figure PDFs embedded in the submitted manuscript.
 
-## 4. Cost adjustments (Table 11 / RQ4)
+## 4. Cost adjustments (Table 12 / RQ4)
 
 `docs/COST_ADJUSTMENTS_20261219.json` records, for all 50 cells from a lineage
 merge of the R23 verdict rows: `tasks_total`, `calls_total`, `tokens_total`,
